@@ -1,15 +1,15 @@
 # [Rails Advance 1]
-## 1. Nested Attribute (fields_for, reject_if, allow_destroy, ...)
-### cho phép lưu thuộc tính của bản ghi này thông qua bản ghi khác
-	`class Lesson < ActiveRecord::Base`
-		`has_many :results`
-		`accepts_nested_attributes_for :results, allow_destroy: true, reject_if: proc { |attributes| attributes[:answer_id].blank? }`
-	`end`
-### Có thể truyền thuộc tính của results vao lesson
-	`def member_params`
-           `params.require(:lesson).permit :name, results_attributes:`
-      `[:id, :answer_id]`
-        `end`
+# 1. Nested Attribute (fields_for, reject_if, allow_destroy, ...)
+	# cho phép lưu thuộc tính của bản ghi này thông qua bản ghi khác
+	class Lesson < ActiveRecord::Base
+		has_many :results
+		accepts_nested_attributes_for :results, allow_destroy: true, reject_if: proc { |attributes| attributes[:answer_id].blank? }
+	end
+	# Có thể truyền thuộc tính của results vao lesson
+	def member_params
+    params.require(:lesson).permit :name, results_attributes:
+      [:id, :answer_id]
+  end
 
 # 2. Batch Update
 
